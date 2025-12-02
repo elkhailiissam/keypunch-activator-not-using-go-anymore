@@ -1,0 +1,2628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KeyPunch Activator - Windows 11 Pro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0F1419;
+      --bg-secondary: rgba(255, 255, 255, 0.04);
+      --bg-card: rgba(255, 255, 255, 0.03);
+      --bg-hover: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.1);
+      --text-primary: #F3F4F6;
+      --text-secondary: #9CA3AF;
+      --text-muted: #6B7280;
+      --accent: #3B82F6;
+      --accent-light: #4CA3FF;
+      --accent-hover: #2563EB;
+      --success: #10B981;
+      --spacing: 8px;
+    }
+    
+    * { 
+      margin: 0; 
+      padding: 0; 
+      box-sizing: border-box; 
+    }
+    
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0F1419;
+      color: var(--text-primary);
+      height: 100vh;
+      overflow: hidden;
+      font-weight: 400;
+      -webkit-app-region: drag;
+    }
+    
+    /* Custom Title Bar */
+    .title-bar {
+      height: 32px;
+      background: var(--bg-primary);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 calc(var(--spacing) * 2);
+      -webkit-app-region: drag;
+      user-select: none;
+    }
+    
+    .title-bar-left {
+      display: flex;
+      align-items: center;
+      gap: calc(var(--spacing) * 1.5);
+      -webkit-app-region: no-drag;
+    }
+    
+    .title-bar-icon {
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
+    }
+    
+    .title-bar-title {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+    
+    .title-bar-controls {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      -webkit-app-region: no-drag;
+    }
+    
+    .title-bar-button {
+      width: 46px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+      font-size: 12px;
+    }
+    
+    .title-bar-button:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+    
+    .title-bar-button.close:hover {
+      background: #E81123;
+      color: white;
+    }
+    
+    .app-container {
+      display: flex;
+      height: calc(100vh - 32px);
+    }
+    
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      background: var(--bg-primary);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: calc(var(--spacing) * 3);
+    }
+    
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      gap: calc(var(--spacing) * 1.5);
+      margin-bottom: calc(var(--spacing) * 5);
+    }
+    
+    .sidebar-title-wrapper {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    
+    .logo {
+      width: 40px;
+      height: 40px;
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      padding: 2px;
+    }
+    
+    .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+    
+    .sidebar-title {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    
+    .brand-key {
+      color: #3B82F6;
+    }
+    
+    .brand-punch {
+      color: #4CA3FF;
+    }
+    
+    .brand-activator {
+      color: var(--text-primary);
+    }
+    
+    .nav-menu {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: calc(var(--spacing) * 1);
+    }
+    
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: calc(var(--spacing) * 1.5);
+      padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 2);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 500;
+    }
+    
+    .nav-item:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+    
+    .nav-item.active {
+      background: rgba(59, 130, 246, 0.1);
+      color: var(--accent);
+    }
+    
+    .nav-icon {
+      width: 20px;
+      height: 20px;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    
+    .content-header {
+      padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-primary);
+    }
+    
+    .page-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    
+    .content-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: calc(var(--spacing) * 4);
+    }
+    
+    .page {
+      display: none;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    
+    .page.active {
+      display: block;
+    }
+    
+    /* API Key Alert */
+    .alert {
+      display: flex;
+      align-items: flex-start;
+      gap: calc(var(--spacing) * 2);
+      padding: calc(var(--spacing) * 3);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: calc(var(--spacing) * 4);
+    }
+    
+    .alert-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+    
+    .alert-content {
+      flex: 1;
+    }
+    
+    .alert-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: calc(var(--spacing) * 0.5);
+    }
+    
+    .alert-text {
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+    
+    .alert-link {
+      color: var(--accent);
+      text-decoration: none;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    
+    .alert-link:hover {
+      text-decoration: underline;
+    }
+    
+    /* Activation Card (FilePreviewer Style) */
+    .activation-card-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: calc(100vh - 200px);
+      padding: calc(var(--spacing) * 4) 0;
+    }
+    
+    .activation-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+      max-width: 768px;
+      width: 100%;
+    }
+    
+    .activation-card-header {
+      padding: calc(var(--spacing) * 4);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.02);
+      display: flex;
+      align-items: center;
+      gap: calc(var(--spacing) * 3);
+    }
+    
+    .activation-card-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--accent);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      flex-shrink: 0;
+    }
+    
+    .windows-icon {
+      width: 32px;
+      height: 32px;
+      fill: white;
+    }
+    
+    .activation-card-title-group {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .activation-card-title {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+    
+    .activation-card-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    
+    .activation-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 16px;
+      border-radius: 9999px;
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      flex-shrink: 0;
+    }
+    
+    .activation-status-badge.not-active {
+      background: rgba(245, 158, 11, 0.1);
+      color: #F59E0B;
+      border-color: rgba(245, 158, 11, 0.2);
+    }
+    
+    .activation-status-badge.active {
+      background: rgba(16, 185, 129, 0.1);
+      color: #10B981;
+      border-color: rgba(16, 185, 129, 0.2);
+    }
+    
+    .activation-card-body {
+      padding: calc(var(--spacing) * 5);
+      background: rgba(0, 0, 0, 0.2);
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .activation-state {
+      width: 100%;
+      max-width: 512px;
+    }
+    
+    .activation-input-group {
+      margin-bottom: calc(var(--spacing) * 4);
+    }
+    
+    .activation-input-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: calc(var(--spacing) * 1.5);
+      margin-left: 4px;
+    }
+    
+    .activation-input-wrapper {
+      position: relative;
+    }
+    
+    .activation-input-icon {
+      position: absolute;
+      left: calc(var(--spacing) * 2);
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 20px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    
+    .activation-input {
+      width: 100%;
+      background: rgba(15, 20, 25, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3) calc(var(--spacing) * 2) calc(var(--spacing) * 6);
+      font-family: 'Consolas', monospace;
+      font-size: 18px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      transition: all 0.2s;
+      box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+    }
+    
+    .activation-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5), inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+    }
+    
+    .activation-input-info {
+      position: absolute;
+      right: calc(var(--spacing) * 2);
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px;
+      color: rgba(156, 163, 175, 0.7);
+      cursor: help;
+      transition: color 0.2s;
+    }
+    
+    .activation-input-info:hover {
+      color: var(--accent);
+    }
+    
+    .activation-button-primary {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: calc(var(--spacing) * 1.5);
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 3);
+      font-size: 18px;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.2), 0 4px 6px -2px rgba(59, 130, 246, 0.1);
+    }
+    
+    .activation-button-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.4), 0 4px 6px -2px rgba(59, 130, 246, 0.2);
+      transform: scale(0.98);
+    }
+    
+    .activation-button-primary:active:not(:disabled) {
+      transform: scale(0.98);
+      box-shadow: none;
+    }
+    
+    .activation-button-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    
+    .activation-license-text {
+      text-align: center;
+      font-size: 12px;
+      color: rgba(156, 163, 175, 0.5);
+      margin-top: calc(var(--spacing) * 2);
+    }
+    
+    .activation-loading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: calc(var(--spacing) * 4);
+      padding: calc(var(--spacing) * 4) 0;
+    }
+    
+    .loading-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: calc(var(--spacing) * 1.5);
+      height: 48px;
+    }
+    
+    .loading-dot {
+      width: 16px;
+      height: 16px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: loadingDot 0.8s ease-in-out infinite;
+    }
+    
+    .loading-dot:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+    
+    .loading-dot:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+    
+    @keyframes loadingDot {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+        opacity: 0.7;
+      }
+      50% {
+        transform: translateY(-15px) scale(1.1);
+        opacity: 1;
+      }
+    }
+    
+    .activation-loading-title {
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--text-primary);
+      text-align: center;
+    }
+    
+    .activation-loading-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    
+    .activation-success {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: calc(var(--spacing) * 3);
+    }
+    
+    .activation-success-icon {
+      width: 96px;
+      height: 96px;
+      background: rgba(16, 185, 129, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      color: var(--success);
+      box-shadow: 0 0 60px -15px rgba(16, 185, 129, 0.4);
+    }
+    
+    .activation-success-icon .material-icons {
+      font-size: 48px;
+    }
+    
+    .activation-success-title {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    .activation-success-subtitle {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 384px;
+    }
+    
+    .activation-key-link {
+      margin-top: calc(var(--spacing) * 2);
+      font-size: 14px;
+      color: var(--accent);
+      text-decoration: none;
+      cursor: pointer;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    
+    .activation-key-link:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+    
+    .activation-error {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: calc(var(--spacing) * 3);
+    }
+    
+    .activation-error-icon {
+      width: 96px;
+      height: 96px;
+      background: rgba(239, 68, 68, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      color: #EF4444;
+      box-shadow: 0 0 60px -15px rgba(239, 68, 68, 0.4);
+    }
+    
+    .activation-error-icon .material-icons {
+      font-size: 48px;
+    }
+    
+    .activation-error-title {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    .activation-error-message {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 512px;
+      line-height: 1.5;
+    }
+    
+    .activation-error-actions {
+      display: flex;
+      gap: calc(var(--spacing) * 2);
+      margin-top: calc(var(--spacing) * 2);
+    }
+    
+    .progress-bar-container {
+      width: 100%;
+      max-width: 400px;
+    }
+    
+    .progress-bar {
+      width: 100%;
+      height: 4px;
+      background: var(--bg-secondary);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.3s;
+    }
+    
+    /* Key Modal - Rule 3, 15 */
+    .key-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .key-modal.active {
+      display: flex;
+    }
+    
+    .key-modal-content {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: calc(var(--spacing) * 4);
+      max-width: 500px;
+      width: 90%;
+    }
+    
+    .key-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: calc(var(--spacing) * 3);
+    }
+    
+    .key-modal-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    .key-modal-close {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 24px;
+      line-height: 1;
+    }
+    
+    .key-modal-close:hover {
+      color: var(--text-primary);
+    }
+    
+    .key-display {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: calc(var(--spacing) * 3);
+      font-family: 'Consolas', monospace;
+      font-size: 16px;
+      color: var(--text-primary);
+      text-align: center;
+      margin-bottom: calc(var(--spacing) * 2);
+      word-break: break-all;
+    }
+    
+    .key-safe {
+      font-family: 'Consolas', monospace;
+      font-size: 16px;
+      color: var(--text-primary);
+      text-align: center;
+      margin-bottom: calc(var(--spacing) * 2);
+    }
+    
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: calc(var(--spacing) * 4);
+      margin-bottom: calc(var(--spacing) * 3);
+    }
+    
+    .card-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: calc(var(--spacing) * 3);
+    }
+    
+    /* Forms */
+    .form-group {
+      margin-bottom: calc(var(--spacing) * 4);
+    }
+    
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: calc(var(--spacing) * 1.5);
+    }
+    
+    .form-input-wrapper {
+      position: relative;
+    }
+    
+    .form-input {
+      width: 100%;
+      padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: 'Inter', monospace;
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      transition: border-color 0.2s;
+    }
+    
+    .form-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    
+    .form-input-toggle {
+      position: absolute;
+      right: calc(var(--spacing) * 2);
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: calc(var(--spacing) * 1);
+    }
+    
+    .form-help {
+      display: flex;
+      align-items: center;
+      gap: calc(var(--spacing) * 1);
+      margin-top: calc(var(--spacing) * 1.5);
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    
+    /* Buttons */
+    .btn {
+      padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+    }
+    
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+    
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    
+    /* Info Box */
+    .info-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: calc(var(--spacing) * 3);
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+    
+    .info-box strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    
+    .info-box a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    
+    .info-box a:hover {
+      text-decoration: underline;
+    }
+    
+    /* Logs */
+    .logs-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: calc(var(--spacing) * 4);
+    }
+    
+    .logs-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    
+    .logs-subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: calc(var(--spacing) * 1);
+      font-weight: 400;
+    }
+    
+    .log-entry {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: calc(var(--spacing) * 3);
+      margin-bottom: calc(var(--spacing) * 2);
+    }
+    
+    .log-header {
+      display: flex;
+      align-items: center;
+      gap: calc(var(--spacing) * 2);
+      cursor: pointer;
+    }
+    
+    .log-icon {
+      width: 20px;
+      height: 20px;
+      font-size: 20px;
+      color: var(--accent);
+    }
+    
+    .log-content {
+      flex: 1;
+    }
+    
+    .log-message {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: calc(var(--spacing) * 0.5);
+    }
+    
+    .log-date {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 400;
+      font-family: monospace;
+    }
+    
+    .log-status {
+      font-size: 11px;
+      padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 1.5);
+      border-radius: 4px;
+      font-weight: 500;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+    
+    .log-details {
+      margin-top: calc(var(--spacing) * 2);
+      padding-top: calc(var(--spacing) * 2);
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: monospace;
+      white-space: pre-wrap;
+      display: none;
+    }
+    
+    .log-details.expanded {
+      display: block;
+    }
+    
+    .empty-logs {
+      text-align: center;
+      padding: calc(var(--spacing) * 8);
+      color: var(--text-muted);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      font-weight: 400;
+    }
+    
+    /* Page Headers */
+    .page-header {
+      margin-bottom: calc(var(--spacing) * 4);
+    }
+    
+    .page-header h2 {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: calc(var(--spacing) * 1);
+    }
+    
+    .page-header p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+    
+    /* Footer - Rule 11 */
+    .app-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 24px;
+      background: var(--bg-primary);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      opacity: 0.6;
+      z-index: 100;
+    }
+    
+    /* Sidebar Footer (FilePreviewer Style) */
+    .sidebar-footer-info {
+      margin-top: auto;
+      margin-bottom: calc(var(--spacing) * 3);
+      padding-top: calc(var(--spacing) * 3);
+      border-top: 1px solid var(--border);
+    }
+    
+    .sidebar-footer-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: calc(var(--spacing) * 1.5);
+    }
+    
+    .sidebar-footer-label {
+      display: flex;
+      align-items: center;
+      flex: 1;
+    }
+    
+    .sidebar-footer-value {
+      font-family: 'Consolas', monospace;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+    
+    .sidebar-version {
+      font-size: 12px;
+      color: rgba(156, 163, 175, 0.5);
+      text-align: center;
+    }
+    
+    /* Settings Page (FilePreviewer Style) */
+    .settings-header {
+      padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(8px);
+    }
+    
+    .settings-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+    
+    .settings-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    
+    .settings-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: calc(var(--spacing) * 4);
+    }
+    
+    .settings-section {
+      max-width: 512px;
+      margin: 0 auto;
+    }
+    
+    .settings-section-title {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: calc(var(--spacing) * 2);
+      margin-left: 4px;
+    }
+    
+    .settings-card {
+      padding: calc(var(--spacing) * 3);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: calc(var(--spacing) * 3);
+    }
+    
+    .settings-card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: calc(var(--spacing) * 2);
+    }
+    
+    .settings-icon-wrapper {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: rgba(59, 130, 246, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      flex-shrink: 0;
+    }
+    
+    .settings-icon-wrapper .material-icons {
+      font-size: 20px;
+    }
+    
+    .settings-card-info {
+      flex: 1;
+    }
+    
+    .settings-card-title {
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+    
+    .settings-card-description {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    
+    .settings-form-group {
+      display: flex;
+      flex-direction: column;
+      gap: calc(var(--spacing) * 1);
+    }
+    
+    .settings-form-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-left: 4px;
+    }
+    
+    .settings-input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    
+    .settings-input {
+      width: 100%;
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 4) calc(var(--spacing) * 1.5) calc(var(--spacing) * 2);
+      font-family: 'Consolas', monospace;
+      font-size: 14px;
+      color: var(--text-primary);
+      transition: all 0.2s;
+    }
+    
+    .settings-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
+    }
+    
+    .settings-input-toggle {
+      position: absolute;
+      right: calc(var(--spacing) * 1);
+      padding: calc(var(--spacing) * 0.5);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color 0.2s;
+      border-radius: 4px;
+    }
+    
+    .settings-input-toggle:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    
+    .settings-form-actions {
+      display: flex;
+      justify-content: flex-end;
+      padding-top: calc(var(--spacing) * 1);
+    }
+    
+    .settings-save-btn {
+      display: flex;
+      align-items: center;
+      gap: calc(var(--spacing) * 1);
+      padding: calc(var(--spacing) * 1.25) calc(var(--spacing) * 3);
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .settings-save-btn:hover {
+      background: var(--accent-hover);
+    }
+    
+    .settings-save-btn.saved {
+      background: var(--success);
+    }
+    
+    .settings-footer {
+      padding-top: calc(var(--spacing) * 4);
+      margin-top: calc(var(--spacing) * 4);
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    
+    .settings-footer-text {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    
+    .settings-footer-copyright {
+      font-size: 10px;
+      color: rgba(156, 163, 175, 0.5);
+      margin-top: 4px;
+    }
+    
+    /* Support Page (FilePreviewer Style) */
+    .support-header {
+      padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(8px);
+    }
+    
+    .support-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+    
+    .support-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    
+    .support-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: calc(var(--spacing) * 4);
+    }
+    
+    .support-contact-card {
+      padding: calc(var(--spacing) * 4);
+      background: linear-gradient(to bottom right, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.05));
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: calc(var(--spacing) * 3);
+      margin-bottom: calc(var(--spacing) * 5);
+    }
+    
+    @media (min-width: 768px) {
+      .support-contact-card {
+        flex-direction: row;
+        align-items: flex-start;
+        text-align: left;
+      }
+    }
+    
+    .support-contact-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(59, 130, 246, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    
+    .support-contact-icon .material-icons {
+      font-size: 28px;
+    }
+    
+    .support-contact-info {
+      flex: 1;
+    }
+    
+    .support-contact-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: calc(var(--spacing) * 1);
+    }
+    
+    .support-contact-description {
+      color: var(--text-muted);
+      margin-bottom: calc(var(--spacing) * 2);
+      font-size: 14px;
+      line-height: 1.5;
+      max-width: 512px;
+    }
+    
+    .support-contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: calc(var(--spacing) * 0.5);
+      color: var(--accent);
+      font-weight: 500;
+      text-decoration: none;
+      background: rgba(59, 130, 246, 0.1);
+      padding: calc(var(--spacing) * 1) calc(var(--spacing) * 2);
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    
+    .support-contact-link:hover {
+      color: var(--accent-hover);
+      background: rgba(59, 130, 246, 0.2);
+    }
+    
+    .support-faqs {
+      max-width: 768px;
+      margin: 0 auto;
+    }
+    
+    .support-faqs-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: calc(var(--spacing) * 3);
+      margin-left: 4px;
+    }
+    
+    .support-faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: calc(var(--spacing) * 2);
+    }
+    
+    .support-faq-item {
+      padding: calc(var(--spacing) * 2.5);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      gap: calc(var(--spacing) * 2);
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    
+    .support-faq-item:hover {
+      border-color: var(--border);
+      background: rgba(255, 255, 255, 0.06);
+    }
+    
+    .support-faq-icon {
+      color: var(--accent);
+      opacity: 0.8;
+      transition: opacity 0.2s;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    
+    .support-faq-item:hover .support-faq-icon {
+      opacity: 1;
+    }
+    
+    .support-faq-icon .material-icons {
+      font-size: 20px;
+    }
+    
+    .support-faq-content {
+      flex: 1;
+    }
+    
+    .support-faq-question {
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: calc(var(--spacing) * 1);
+      font-size: 16px;
+      transition: color 0.2s;
+    }
+    
+    .support-faq-item:hover .support-faq-question {
+      color: var(--accent);
+    }
+    
+    .support-faq-answer {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    
+    /* Background Pattern (FilePreviewer Style) */
+    .main-content::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at top right, rgba(59, 130, 246, 0.05) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    
+    .content-body {
+      position: relative;
+      z-index: 1;
+    }
+    
+    /* Custom App Modals (Replace Browser Alerts/Confirms) */
+    .app-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.2s ease-out;
+    }
+    
+    .app-modal.active {
+      display: flex;
+    }
+    
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+    
+    .app-modal-content {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+      max-width: 480px;
+      width: 90%;
+      max-height: 90vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      animation: slideUp 0.2s ease-out;
+    }
+    
+    @keyframes slideUp {
+      from {
+        transform: translateY(20px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+    
+    .app-modal-header {
+      display: flex;
+      align-items: center;
+      gap: calc(var(--spacing) * 2);
+      padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+    }
+    
+    .app-modal-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(59, 130, 246, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    
+    .app-modal-icon .material-icons {
+      font-size: 24px;
+    }
+    
+    .app-modal-title {
+      flex: 1;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    .app-modal-close {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: calc(var(--spacing) * 0.5);
+      border-radius: 4px;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .app-modal-close:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+    }
+    
+    .app-modal-close .material-icons {
+      font-size: 20px;
+    }
+    
+    .app-modal-body {
+      padding: calc(var(--spacing) * 4);
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+    
+    .app-modal-body p {
+      margin: 0;
+      font-size: 14px;
+    }
+    
+    .app-modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: calc(var(--spacing) * 2);
+      padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+      border-top: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+    }
+  </style>
+</head>
+<body>
+  <div class="title-bar">
+    <div class="title-bar-left">
+      <img src="appicon.png" alt="KeyPunch" class="title-bar-icon" />
+      <span class="title-bar-title">KeyPunch Activator - Windows 11 Pro</span>
+    </div>
+    <div class="title-bar-controls">
+      <button class="title-bar-button" onclick="minimizeWindow()" title="Minimize">
+        <span class="material-icons" style="font-size: 16px;">remove</span>
+      </button>
+      <button class="title-bar-button close" onclick="closeWindow()" title="Close">
+        <span class="material-icons" style="font-size: 16px;">close</span>
+      </button>
+    </div>
+  </div>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <img src="appicon.png" alt="KeyPunch" />
+        </div>
+        <div class="sidebar-title-wrapper">
+          <div class="sidebar-title">
+            <span class="brand-key">KEY</span><span class="brand-punch">PUNCH</span> <span class="brand-activator">Activator</span>
+          </div>
+        </div>
+      </div>
+      <div class="nav-menu">
+        <div class="nav-item active" data-page="home">
+          <span class="nav-icon material-icons">dashboard</span>
+          <span>Dashboard</span>
+        </div>
+        <div class="nav-item" data-page="settings">
+          <span class="nav-icon material-icons">settings</span>
+          <span>Settings</span>
+        </div>
+        <div class="nav-item" data-page="logs">
+          <span class="nav-icon material-icons">description</span>
+          <span>Logs</span>
+        </div>
+        <div class="nav-item" data-page="support">
+          <span class="nav-icon material-icons">help</span>
+          <span>Support</span>
+        </div>
+      </div>
+      
+      <!-- Sidebar Footer (FilePreviewer Style) -->
+      <div class="sidebar-footer-info">
+        <div class="sidebar-footer-item">
+          <span class="material-icons" style="font-size: 14px; margin-right: 6px;">credit_card</span>
+          <span class="sidebar-footer-label">Credits</span>
+          <span class="sidebar-footer-value" id="sidebarCredits">-</span>
+        </div>
+        <div class="sidebar-footer-item">
+          <span class="material-icons" style="font-size: 14px; margin-right: 6px;">code</span>
+          <span class="sidebar-footer-label">API Key</span>
+          <span class="sidebar-footer-value" id="sidebarApiKey">••••</span>
+        </div>
+      </div>
+      
+      <div class="sidebar-version">v2.1.0</div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+      <div class="content-header">
+        <div class="page-title" id="pageTitle">Dashboard</div>
+      </div>
+      
+      <div class="content-body">
+        <!-- Home Page -->
+        <div id="homePage" class="page active">
+          <!-- API Key Alert -->
+          <div id="apiKeyWarning" class="alert" style="display: none;">
+            <span class="material-icons alert-icon">warning</span>
+            <div class="alert-content">
+              <div class="alert-title">API Key Required</div>
+              <div class="alert-text">Please configure your API key in Settings before activating Windows. <a href="#" class="alert-link" onclick="showPage('settings'); return false;">Open Settings</a></div>
+            </div>
+          </div>
+          
+          <!-- Activation Card (FilePreviewer Style) -->
+          <div class="activation-card-wrapper">
+            <div class="activation-card">
+              <!-- Header Section -->
+              <div class="activation-card-header">
+                <div class="activation-card-icon">
+                  <svg class="windows-icon" viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0 12.402l35.687-4.86.016 34.423-35.67.203V12.402zM35.67 48.922l.033 34.966L0 79.264V48.888l35.67.034zm6.706-39.49L88 4.235v37.823l-45.608.28V9.432H42.376zm45.623 39.688V83.72l-45.624-6.466V50.2l45.624-1.08z"/>
+                  </svg>
+                </div>
+                <div class="activation-card-title-group">
+                  <h2 id="windowsEditionTitle" class="activation-card-title">Windows 11 Pro</h2>
+                  <p id="windowsVersion" class="activation-card-subtitle">Version 23H2 • OS Build 22631.3007</p>
+                </div>
+                <div class="activation-status-badge" id="activationStatusBadge">
+                  <span class="material-icons" style="font-size: 14px; margin-right: 4px;">error</span>
+                  <span>Not Active</span>
+                </div>
+              </div>
+              
+              <!-- Activation Body -->
+              <div class="activation-card-body">
+                <!-- Before Activation -->
+                <div id="activationStateReady" class="activation-state">
+                  <div class="activation-input-group">
+                    <label class="activation-input-label">Enter Product Key</label>
+                    <div class="activation-input-wrapper">
+                      <span class="material-icons activation-input-icon">vpn_key</span>
+                      <input 
+                        type="text" 
+                        id="productKeyInput"
+                        readonly
+                        class="activation-input" 
+                        placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXX"
+                        value=""
+                      />
+                      <span class="material-icons activation-input-info" title="Product Key Info">info</span>
+                    </div>
+                  </div>
+                  
+                  <button id="activateBtn" class="activation-button-primary" onclick="activate()">
+                    <span id="buttonText">Activate Windows</span>
+                  </button>
+                  
+                  <p class="activation-license-text">
+                    By activating, you agree to the Microsoft Software License Terms.
+                  </p>
+                </div>
+                
+                <!-- During Activation -->
+                <div id="activationStateRunning" class="activation-state" style="display: none;">
+                  <div class="activation-loading">
+                    <div class="loading-dots">
+                      <div class="loading-dot"></div>
+                      <div class="loading-dot"></div>
+                      <div class="loading-dot"></div>
+                    </div>
+                    <h3 class="activation-loading-title">Activating Windows</h3>
+                    <p class="activation-loading-subtitle" id="activationProgressText">This might take a few minutes.</p>
+                    <div id="progressBarContainer" class="progress-bar-container" style="display: none; margin-top: 16px;">
+                      <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- After Success -->
+                <div id="activationStateSuccess" class="activation-state" style="display: none;">
+                  <div class="activation-success">
+                    <div class="activation-success-icon">
+                      <span class="material-icons">check_circle</span>
+                    </div>
+                    <h3 class="activation-success-title">Activation Successful</h3>
+                    <p class="activation-success-subtitle">
+                      Your copy of Windows is now activated with a digital license linked to your device.
+                    </p>
+                    <a id="keyDetailsLink" class="activation-key-link" href="#" onclick="showKeyModal(); return false;" style="display: none;">View Key Details</a>
+                  </div>
+                </div>
+                
+                <!-- Error State -->
+                <div id="activationStateError" class="activation-state" style="display: none;">
+                  <div class="activation-error">
+                    <div class="activation-error-icon">
+                      <span class="material-icons">error</span>
+                    </div>
+                    <h3 class="activation-error-title" id="errorTitle">Activation Failed</h3>
+                    <p class="activation-error-message" id="errorMessage">
+                      An error occurred during activation. Please check the logs for details.
+                    </p>
+                    <div class="activation-error-actions">
+                      <button class="btn btn-primary" onclick="showPage('logs')">View Logs</button>
+                      <button class="btn" onclick="resetActivationState()">Try Again</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Settings Page -->
+        <div id="settingsPage" class="page">
+          <div class="settings-header">
+            <h1 class="settings-title">Settings</h1>
+            <p class="settings-subtitle">Configure application API access</p>
+          </div>
+          
+          <div class="settings-content">
+            <div class="settings-section">
+              <h3 class="settings-section-title">API Configuration</h3>
+              
+              <div class="settings-card">
+                <div class="settings-card-header">
+                  <div class="settings-icon-wrapper">
+                    <span class="material-icons">code</span>
+                  </div>
+                  <div class="settings-card-info">
+                    <h4 class="settings-card-title">KeyPunch API Key</h4>
+                    <p class="settings-card-description">
+                      Enter your API key to authenticate with the KeyPunch licensing servers.
+                    </p>
+                  </div>
+                </div>
+                
+                <div class="settings-form-group">
+                  <label class="settings-form-label">API Key</label>
+                  <div class="settings-input-wrapper">
+                    <input 
+                      type="password" 
+                      id="apiKeyInput" 
+                      class="settings-input" 
+                      placeholder="KP-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+                    />
+                    <button 
+                      class="settings-input-toggle" 
+                      id="toggleApiKey" 
+                      onclick="toggleApiKeyVisibility()"
+                    >
+                      <span class="material-icons" style="font-size: 18px;">visibility</span>
+                    </button>
+                  </div>
+                </div>
+                
+                <div class="settings-form-actions">
+                  <button 
+                    id="saveApiKeyBtn"
+                    class="settings-save-btn" 
+                    onclick="saveAPIKey()"
+                  >
+                    <span class="material-icons" style="font-size: 18px; margin-right: 8px;">save</span>
+                    <span id="saveApiKeyText">Save Changes</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            
+            <div class="settings-footer">
+              <p class="settings-footer-text">KeyPunch Activator v2.1.0</p>
+              <p class="settings-footer-copyright">Copyright © 2025 KeyPunch. All rights reserved.</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Support Page -->
+        <div id="supportPage" class="page">
+          <div class="support-header">
+            <h1 class="support-title">Support Center</h1>
+            <p class="support-subtitle">Get help with activation issues and license management</p>
+          </div>
+          
+          <div class="support-content">
+            <!-- Contact Card -->
+            <div class="support-contact-card">
+              <div class="support-contact-icon">
+                <span class="material-icons">info</span>
+              </div>
+              <div class="support-contact-info">
+                <h3 class="support-contact-title">Archived Project</h3>
+                <p class="support-contact-description">
+                  This build is an old prototype kept for reference. It is not actively supported and should not be used in production environments.
+                </p>
+              </div>
+            </div>
+            
+            <!-- FAQs -->
+            <div class="support-faqs">
+              <h3 class="support-faqs-title">Frequently Asked Questions</h3>
+              <div class="support-faq-list">
+                <div class="support-faq-item">
+                  <div class="support-faq-icon">
+                    <span class="material-icons">verified</span>
+                  </div>
+                  <div class="support-faq-content">
+                    <h4 class="support-faq-question">Is the activation key official?</h4>
+                    <p class="support-faq-answer">
+                      Yes. KeyPunch uses genuine retail product keys sourced directly from authorized Independent Software Vendors (ISVs). The activation relies on official Microsoft licensing servers, ensuring your system is genuinely activated.
+                    </p>
+                  </div>
+                </div>
+                
+                <div class="support-faq-item">
+                  <div class="support-faq-icon">
+                    <span class="material-icons">delete</span>
+                  </div>
+                  <div class="support-faq-content">
+                    <h4 class="support-faq-question">Is it safe to delete KeyPunch Activator after activation?</h4>
+                    <p class="support-faq-answer">
+                      Absolutely. Once Windows is activated, the digital license is permanently stored on your hardware and Microsoft's servers. You can safely delete this application; it is not required to keep your system active.
+                    </p>
+                  </div>
+                </div>
+                
+                <div class="support-faq-item">
+                  <div class="support-faq-icon">
+                    <span class="material-icons">check_circle</span>
+                  </div>
+                  <div class="support-faq-content">
+                    <h4 class="support-faq-question">Will I receive Windows updates?</h4>
+                    <p class="support-faq-answer">
+                      Yes. Since the activation is genuine and official, your system will operate exactly like a standard retail copy of Windows 11 Pro, receiving all security patches and feature updates directly from Microsoft.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Logs Page -->
+        <div id="logsPage" class="page">
+          <div class="logs-header">
+            <div>
+              <h2 class="logs-title">Activation History</h2>
+              <p class="logs-subtitle">View past activation attempts and results</p>
+            </div>
+            <button class="btn" onclick="clearLogs()">Clear Logs</button>
+          </div>
+          
+          <div id="logsContainer">
+            <div class="empty-logs">No activation attempts yet. Start activation to see logs here.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Key Modal - Rule 3, 15 -->
+  <div id="keyModal" class="key-modal">
+    <div class="key-modal-content">
+      <div class="key-modal-header">
+        <div class="key-modal-title">Activation Key</div>
+        <button class="key-modal-close" onclick="hideKeyModal()">&times;</button>
+      </div>
+      <div class="key-safe" id="keySafeDisplay"></div>
+      <div class="key-display" id="keyFullDisplay" style="display: none;"></div>
+      <button class="btn btn-primary" onclick="toggleFullKey()" id="toggleKeyBtn">Show Full Key</button>
+    </div>
+  </div>
+  
+  <!-- Footer - Rule 11 -->
+  <div class="app-footer">
+    v2.1.0
+  </div>
+  
+  <!-- Custom Confirm Modal -->
+  <div id="confirmModal" class="app-modal">
+    <div class="app-modal-content">
+      <div class="app-modal-header">
+        <div class="app-modal-icon">
+          <span class="material-icons">help_outline</span>
+        </div>
+        <div class="app-modal-title" id="confirmModalTitle">Confirm Action</div>
+        <button class="app-modal-close" onclick="hideConfirmModal()">
+          <span class="material-icons">close</span>
+        </button>
+      </div>
+      <div class="app-modal-body">
+        <p id="confirmModalMessage">Are you sure you want to proceed?</p>
+      </div>
+      <div class="app-modal-actions">
+        <button class="btn" onclick="hideConfirmModal()">Cancel</button>
+        <button class="btn btn-primary" id="confirmModalOk">OK</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Custom Alert Modal -->
+  <div id="alertModal" class="app-modal">
+    <div class="app-modal-content">
+      <div class="app-modal-header">
+        <div class="app-modal-icon">
+          <span class="material-icons">info</span>
+        </div>
+        <div class="app-modal-title" id="alertModalTitle">Information</div>
+        <button class="app-modal-close" onclick="hideAlertModal()">
+          <span class="material-icons">close</span>
+        </button>
+      </div>
+      <div class="app-modal-body">
+        <p id="alertModalMessage"></p>
+      </div>
+      <div class="app-modal-actions">
+        <button class="btn btn-primary" onclick="hideAlertModal()">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentPage = 'home';
+    let apiKeyVisible = false;
+    let fullKeyVisible = false;
+    let currentActivationKey = '';
+    
+    // Window control functions
+    function minimizeWindow() {
+      if (window.runtime) {
+        window.runtime.WindowMinimise();
+      }
+    }
+    
+    function closeWindow() {
+      if (window.runtime) {
+        window.runtime.Quit();
+      }
+    }
+    
+    async function init() {
+      await updateStatus();
+      await loadAPIKey();
+      checkAPIKeyStatus();
+      await updateSidebarInfo();
+      
+      // Listen for status updates from backend
+      window.runtime.EventsOn("status", (status) => {
+        updateUI(status);
+      });
+      
+      // Periodically update system status (every 5 seconds) to get real activation status
+      setInterval(async () => {
+        try {
+          const status = await window.go.main.App.GetStatus();
+          updateUI(status);
+        } catch (e) {
+          console.error("Failed to update status:", e);
+        }
+      }, 5000);
+    }
+    
+    function showPage(page) {
+      currentPage = page;
+      
+      // Update nav
+      document.querySelectorAll('.nav-item').forEach(item => {
+        item.classList.remove('active');
+        if (item.getAttribute('data-page') === page) {
+          item.classList.add('active');
+        }
+      });
+      
+      // Update pages
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      const targetPage = document.getElementById(page + 'Page');
+      if (targetPage) {
+        targetPage.classList.add('active');
+      }
+      
+      // Update title
+      const titles = {
+        'home': 'Dashboard',
+        'settings': 'Settings',
+        'logs': 'Logs',
+        'support': 'Support'
+      };
+      document.getElementById('pageTitle').textContent = titles[page] || 'Dashboard';
+      
+      // Load logs if on logs page
+      if (page === 'logs') {
+        loadLogs();
+        if (window.logsInterval) clearInterval(window.logsInterval);
+        window.logsInterval = setInterval(loadLogs, 2000);
+      } else {
+        if (window.logsInterval) {
+          clearInterval(window.logsInterval);
+          window.logsInterval = null;
+        }
+      }
+    }
+    
+    // Setup navigation
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function() {
+        init();
+        setupNavigation();
+      });
+    } else {
+      init();
+      setupNavigation();
+    }
+    
+    function setupNavigation() {
+      document.querySelectorAll('.nav-item').forEach(item => {
+        item.addEventListener('click', function() {
+          const page = this.getAttribute('data-page');
+          if (page) {
+            showPage(page);
+          }
+        });
+      });
+    }
+    
+    async function updateStatus() {
+      try {
+        const status = await window.go.main.App.GetStatus();
+        updateUI(status);
+      } catch (e) {
+        console.error("Failed to get status:", e);
+      }
+    }
+    
+    function updateUI(status) {
+      // Update Windows Edition Title
+      const windowsEditionTitle = document.getElementById("windowsEditionTitle");
+      if (status.isWindows11 && status.isWindowsPro) {
+        windowsEditionTitle.textContent = "Windows 11 Pro";
+      } else if (status.isWindows11) {
+        windowsEditionTitle.textContent = "Windows 11";
+      } else {
+        windowsEditionTitle.textContent = "Not Windows 11";
+      }
+      
+      // Update Status Badge - Use real activation status from backend
+      const statusBadge = document.getElementById("activationStatusBadge");
+      const statusBadgeIcon = statusBadge.querySelector('.material-icons');
+      const statusBadgeText = statusBadge.querySelector('span:last-child');
+      
+      if (status.status === "running") {
+        statusBadge.className = "activation-status-badge not-active";
+        statusBadgeIcon.textContent = "hourglass_empty";
+        statusBadgeText.textContent = "Activating...";
+      } else if (status.status === "success") {
+        statusBadge.className = "activation-status-badge active";
+        statusBadgeIcon.textContent = "check_circle";
+        statusBadgeText.textContent = "Active";
+      } else if (status.status === "error") {
+        statusBadge.className = "activation-status-badge not-active";
+        statusBadgeIcon.textContent = "error";
+        statusBadgeText.textContent = "Error";
+      } else {
+        // Use real activation status from backend (not hardcoded)
+        const activationStatus = status.activationStatus || "Not Activated";
+        if (activationStatus === "Activated" || activationStatus === "activated") {
+          statusBadge.className = "activation-status-badge active";
+          statusBadgeIcon.textContent = "check_circle";
+          statusBadgeText.textContent = "Active";
+        } else if (activationStatus === "Trial/Grace Period" || activationStatus.includes("Grace")) {
+          statusBadge.className = "activation-status-badge not-active";
+          statusBadgeIcon.textContent = "schedule";
+          statusBadgeText.textContent = "Trial Period";
+        } else {
+          statusBadge.className = "activation-status-badge not-active";
+          statusBadgeIcon.textContent = "error";
+          statusBadgeText.textContent = "Not Active";
+        }
+      }
+      
+      // Get state containers
+      const stateReady = document.getElementById("activationStateReady");
+      const stateRunning = document.getElementById("activationStateRunning");
+      const stateSuccess = document.getElementById("activationStateSuccess");
+      const stateError = document.getElementById("activationStateError");
+      const btn = document.getElementById("activateBtn");
+      const progressBarContainer = document.getElementById("progressBarContainer");
+      const progressFill = document.getElementById("progressFill");
+      const progressText = document.getElementById("activationProgressText");
+      const keyDetailsLink = document.getElementById("keyDetailsLink");
+      const productKeyInput = document.getElementById("productKeyInput");
+      const errorTitle = document.getElementById("errorTitle");
+      const errorMessage = document.getElementById("errorMessage");
+      
+      if (status.status === "running") {
+        // During activation - show running state
+        stateReady.style.display = "none";
+        stateRunning.style.display = "block";
+        stateSuccess.style.display = "none";
+        stateError.style.display = "none";
+        
+        // Show progress
+        progressBarContainer.style.display = "block";
+        progressFill.style.width = status.progress + "%";
+        const attemptNum = Math.max(1, Math.ceil(status.progress / 20));
+        progressText.textContent = `Attempt ${attemptNum} of 5 - Trying key...`;
+      } else if (status.status === "success") {
+        // After success - show success state
+        stateReady.style.display = "none";
+        stateRunning.style.display = "none";
+        stateSuccess.style.display = "block";
+        stateError.style.display = "none";
+        progressBarContainer.style.display = "none";
+        
+        // Extract and store key
+        if (status.currentKey) {
+          currentActivationKey = status.currentKey;
+        } else if (status.message) {
+          const keyMatch = status.message.match(/([A-Z0-9]{5}-[A-Z0-9]{5}-[A-Z0-9]{5}-[A-Z0-9]{5}-[A-Z0-9]{5})/i);
+          if (keyMatch) {
+            currentActivationKey = keyMatch[1];
+          }
+        }
+        
+        // Show key details link if key is available
+        if (currentActivationKey) {
+          keyDetailsLink.style.display = "block";
+        }
+      } else if (status.status === "error") {
+        // Error state - show error message
+        stateReady.style.display = "none";
+        stateRunning.style.display = "none";
+        stateSuccess.style.display = "none";
+        stateError.style.display = "block";
+        progressBarContainer.style.display = "none";
+        
+        // Parse error message and set appropriate title/message
+        const errorMsg = status.message || "An unknown error occurred";
+        let title = "Activation Failed";
+        let message = errorMsg;
+        
+        // Check for specific error types
+        const errorLower = errorMsg.toLowerCase();
+        if (errorLower.includes("credits") || errorLower.includes("out of") || errorLower.includes("insufficient")) {
+          title = "Insufficient Credits";
+          message = "Your API key has run out of credits. Please contact support to add more credits to your account.";
+        } else if (errorLower.includes("authentication") || errorLower.includes("invalid") || errorLower.includes("expired") || errorLower.includes("401")) {
+          title = "Authentication Failed";
+          message = "Your API key is invalid or expired. Please check your API key in Settings and try again.";
+        } else if (errorLower.includes("access denied") || errorLower.includes("403") || errorLower.includes("permission")) {
+          title = "Access Denied";
+          message = "Your API key does not have permission to access this resource. Please contact support.";
+        } else if (errorLower.includes("network") || errorLower.includes("connection") || errorLower.includes("internet")) {
+          title = "Network Error";
+          message = "Unable to connect to the activation servers. Please check your internet connection and try again.";
+        } else if (errorLower.includes("server error") || errorLower.includes("500") || errorLower.includes("503") || errorLower.includes("unavailable")) {
+          title = "Server Error";
+          message = "The activation server is temporarily unavailable. Please try again in a few moments.";
+        } else if (errorLower.includes("all") && errorLower.includes("keys failed")) {
+          title = "All Keys Failed";
+          message = "All available activation keys have been tried and none worked. This may be due to server-side restrictions or key exhaustion. Please try again later or contact support.";
+        } else if (errorLower.includes("administrator") || errorLower.includes("privileges")) {
+          title = "Administrator Required";
+          message = "This operation requires administrator privileges. Please run the application as administrator.";
+        } else if (errorLower.includes("windows 11 pro") || errorLower.includes("edition")) {
+          title = "Edition Not Supported";
+          message = errorMsg;
+        } else if (errorLower.includes("api key") && errorLower.includes("required")) {
+          title = "API Key Required";
+          message = "Please configure your API key in Settings before activating Windows.";
+        }
+        
+        errorTitle.textContent = title;
+        errorMessage.textContent = message;
+        
+        // Reload logs to show the error (if on logs page or if we want to show it)
+        if (typeof loadLogs === 'function') {
+          setTimeout(() => loadLogs(), 500); // Small delay to ensure backend has logged the error
+        }
+      } else {
+        // Before activation - show ready state
+        stateReady.style.display = "block";
+        stateRunning.style.display = "none";
+        stateSuccess.style.display = "none";
+        stateError.style.display = "none";
+        progressBarContainer.style.display = "none";
+        progressFill.style.width = "0%";
+        keyDetailsLink.style.display = "none";
+        
+        // Update button state
+        btn.disabled = !status.isAdmin || !status.isWindows11 || !status.isWindowsPro;
+        
+        // Update product key input with masked key if available
+        if (status.currentKey) {
+          const key = status.currentKey;
+          const masked = key.substring(0, 5) + "-•••••-•••••-•••••-" + key.substring(key.length - 5);
+          productKeyInput.value = masked;
+        } else {
+          productKeyInput.value = "";
+        }
+      }
+    }
+    
+    async function resetActivationState() {
+      // Cancel any ongoing activation first
+      try {
+        if (window.go && window.go.main && window.go.main.App && window.go.main.App.CancelActivation) {
+          await window.go.main.App.CancelActivation();
+        }
+      } catch (e) {
+        console.error("Failed to cancel activation:", e);
+      }
+      
+      // Reset to ready state
+      const stateReady = document.getElementById("activationStateReady");
+      const stateRunning = document.getElementById("activationStateRunning");
+      const stateSuccess = document.getElementById("activationStateSuccess");
+      const stateError = document.getElementById("activationStateError");
+      
+      if (stateReady) stateReady.style.display = "block";
+      if (stateRunning) stateRunning.style.display = "none";
+      if (stateSuccess) stateSuccess.style.display = "none";
+      if (stateError) stateError.style.display = "none";
+      
+      // Reset button state
+      const btn = document.getElementById("activateBtn");
+      if (btn) {
+        btn.disabled = false;
+        btn.classList.remove("activated");
+        const buttonText = document.getElementById("buttonText");
+        if (buttonText) buttonText.textContent = "Activate Windows";
+      }
+      
+      // Clear current activation key
+      currentActivationKey = '';
+      
+      // Reset progress
+      const progressFill = document.getElementById("progressFill");
+      if (progressFill) progressFill.style.width = "0%";
+      
+      const progressBarContainer = document.getElementById("progressBarContainer");
+      if (progressBarContainer) progressBarContainer.style.display = "none";
+      
+      // Refresh status from backend
+      await updateStatus();
+    }
+    
+    async function activate() {
+      const validation = await window.go.main.App.ValidateAPIKey();
+      if (!validation) {
+        document.getElementById("apiKeyWarning").style.display = "flex";
+        return;
+      }
+      
+      document.getElementById("apiKeyWarning").style.display = "none";
+      
+      try {
+        await window.go.main.App.ActivateWindows();
+      } catch (e) {
+        console.error("Activation failed:", e);
+      }
+    }
+    
+    async function loadAPIKey() {
+      try {
+        const config = await window.go.main.App.GetConfig();
+        if (config.api_key) {
+          document.getElementById("apiKeyInput").value = config.api_key;
+        }
+      } catch (e) {
+        console.error("Failed to load API key:", e);
+      }
+    }
+    
+    function checkAPIKeyStatus() {
+      loadAPIKey().then(() => {
+        const input = document.getElementById("apiKeyInput");
+        const hasKey = input.value.trim().length > 0;
+        document.getElementById("apiKeyWarning").style.display = hasKey ? "none" : "flex";
+      });
+    }
+    
+    async function saveAPIKey() {
+      try {
+        const apiKey = document.getElementById("apiKeyInput").value.trim();
+        if (!apiKey) {
+          showAlertModal("API Key Required", "Please enter an API key to continue.");
+          return;
+        }
+        
+        if (apiKey.length < 10 || apiKey.length > 100) {
+          showAlertModal("Invalid API Key Format", "API key format is invalid. Expected format: KP-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX");
+          return;
+        }
+        
+        const config = {
+          api_key: apiKey,
+          request_timeout_seconds: 30,
+          rate_limit_ms: 1000,
+          log_file: "activator.log"
+        };
+        
+        await window.go.main.App.UpdateConfig(config);
+        
+        // Show success state (FilePreviewer style)
+        const saveBtn = document.getElementById("saveApiKeyBtn");
+        const saveText = document.getElementById("saveApiKeyText");
+        if (saveBtn && saveText) {
+          saveBtn.classList.add("saved");
+          saveBtn.style.background = "var(--success)";
+          const originalText = saveText.innerHTML;
+          saveText.innerHTML = '<span class="material-icons" style="font-size: 18px; margin-right: 8px;">check</span>Saved';
+          
+          setTimeout(() => {
+            saveBtn.classList.remove("saved");
+            saveBtn.style.background = "";
+            saveText.innerHTML = originalText;
+          }, 2000);
+        }
+        
+        // Update sidebar info
+        await updateSidebarInfo();
+        checkAPIKeyStatus();
+        showAlertModal("Success", "API key saved successfully!");
+      } catch (e) {
+        showAlertModal("Error", "Failed to save API key: " + e);
+      }
+    }
+    
+    // Update sidebar info when API key is loaded
+    async function updateSidebarInfo() {
+      try {
+        const config = await window.go.main.App.GetConfig();
+        const sidebarApiKey = document.getElementById("sidebarApiKey");
+        const sidebarCredits = document.getElementById("sidebarCredits");
+        
+        // Update API Key display
+        if (config.api_key && config.api_key.length > 4) {
+          sidebarApiKey.textContent = "••••" + config.api_key.substring(config.api_key.length - 4);
+        } else if (config.api_key) {
+          sidebarApiKey.textContent = "••••";
+        } else {
+          sidebarApiKey.textContent = "Not Set";
+        }
+        
+        // Update Credits display (placeholder - can be enhanced when credits API is available)
+        // For now, we'll leave it as "-" since we don't have a GetCredits() function
+        // You can add this later: const credits = await window.go.main.App.GetCredits();
+        // sidebarCredits.textContent = credits || "-";
+      } catch (e) {
+        console.error("Failed to update sidebar info:", e);
+        // Set defaults on error
+        const sidebarApiKey = document.getElementById("sidebarApiKey");
+        const sidebarCredits = document.getElementById("sidebarCredits");
+        if (sidebarApiKey) sidebarApiKey.textContent = "••••";
+        if (sidebarCredits) sidebarCredits.textContent = "-";
+      }
+    }
+    
+    function toggleApiKeyVisibility() {
+      const input = document.getElementById("apiKeyInput");
+      const toggle = document.getElementById("toggleApiKey");
+      apiKeyVisible = !apiKeyVisible;
+      input.type = apiKeyVisible ? "text" : "password";
+      toggle.querySelector('.material-icons').textContent = apiKeyVisible ? "visibility_off" : "visibility";
+    }
+    
+    // Rule 3, 15: Key modal functions
+    function showKeyModal() {
+      if (!currentActivationKey) return;
+      document.getElementById("keyModal").classList.add("active");
+      updateKeyDisplay();
+    }
+    
+    function hideKeyModal() {
+      document.getElementById("keyModal").classList.remove("active");
+      fullKeyVisible = false;
+      updateKeyDisplay();
+    }
+    
+    function toggleFullKey() {
+      fullKeyVisible = !fullKeyVisible;
+      updateKeyDisplay();
+    }
+    
+    function updateKeyDisplay() {
+      if (!currentActivationKey) return;
+      
+      const safeDisplay = document.getElementById("keySafeDisplay");
+      const fullDisplay = document.getElementById("keyFullDisplay");
+      const toggleBtn = document.getElementById("toggleKeyBtn");
+      
+      // Rule 3: Safe format
+      const parts = currentActivationKey.split('-');
+      const safeKey = '****-****-****-****-' + parts[4];
+      
+      safeDisplay.textContent = safeKey;
+      
+      if (fullKeyVisible) {
+        fullDisplay.textContent = currentActivationKey;
+        fullDisplay.style.display = "block";
+        safeDisplay.style.display = "none";
+        toggleBtn.textContent = "Hide Full Key";
+      } else {
+        fullDisplay.style.display = "none";
+        safeDisplay.style.display = "block";
+        toggleBtn.textContent = "Show Full Key";
+      }
+    }
+    
+    async function loadLogs() {
+      try {
+        const logs = await window.go.main.App.GetActivationLogs();
+        displayLogs(logs);
+      } catch (e) {
+        console.error("Failed to load logs:", e);
+        document.getElementById("logsContainer").innerHTML = 
+          '<div class="empty-logs">Failed to load logs: ' + e + '</div>';
+      }
+    }
+    
+    function displayLogs(logs) {
+      const container = document.getElementById("logsContainer");
+      
+      if (!logs || logs.length === 0) {
+        container.innerHTML = '<div class="empty-logs">No activation attempts yet. Start activation to see logs here.</div>';
+        return;
+      }
+      
+      const reversedLogs = [...logs].reverse();
+      
+      container.innerHTML = reversedLogs.map((log, index) => {
+        const date = new Date(log.timestamp * 1000);
+        const timeStr = date.toLocaleString('en-US', {
+          month: '2-digit',
+          day: '2-digit',
+          year: 'numeric',
+          hour: 'numeric',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: true
+        });
+        const statusClass = log.success ? 'success' : 'failed';
+        const statusText = log.success ? 'SUCCESS' : 'FAILED';
+        const logId = `log-${index}`;
+        
+        // Determine log message based on type
+        let logMessage = 'Activation Attempt';
+        if (log.key && log.key !== 'API_ERROR') {
+          logMessage = log.success ? 'Activation Successful' : 'Activation Failed';
+        } else if (log.key === 'API_ERROR') {
+          logMessage = 'API Error';
+        } else {
+          logMessage = log.success ? 'Operation Successful' : 'Operation Failed';
+        }
+        
+        // Check for specific error types
+        const errorMsg = log.errorMessage || log.activateOutput || log.installOutput || '';
+        const errorLower = errorMsg.toLowerCase();
+        if (errorLower.includes('credits') || errorLower.includes('out of')) {
+          logMessage = 'Insufficient Credits';
+        } else if (errorLower.includes('authentication') || errorLower.includes('invalid') || errorLower.includes('401')) {
+          logMessage = 'Authentication Failed';
+        } else if (errorLower.includes('access denied') || errorLower.includes('403')) {
+          logMessage = 'Access Denied';
+        } else if (errorLower.includes('network') || errorLower.includes('connection')) {
+          logMessage = 'Network Error';
+        } else if (errorLower.includes('server error') || errorLower.includes('500') || errorLower.includes('503')) {
+          logMessage = 'Server Error';
+        }
+        
+        const hasDetails = log.installOutput || log.activateOutput || log.errorCode || log.errorMessage;
+        
+        // Rule 15: Hide keys in logs
+        let safeInstallOutput = '';
+        let safeActivateOutput = '';
+        if (log.installOutput) {
+          safeInstallOutput = log.installOutput.replace(/[A-Z0-9]{5}-[A-Z0-9]{5}-[A-Z0-9]{5}-[A-Z0-9]{5}-[A-Z0-9]{5}/g, '[HIDDEN]');
+        }
+        if (log.activateOutput) {
+          safeActivateOutput = log.activateOutput.replace(/[A-Z0-9]{5}-[A-Z0-9]{5}-[A-Z0-9]{5}-[A-Z0-9]{5}-[A-Z0-9]{5}/g, '[HIDDEN]');
+        }
+        
+        return `
+          <div class="log-entry ${statusClass}" id="${logId}">
+            <div class="log-header" onclick="toggleLogDetails('${logId}', event);">
+              <span class="material-icons log-icon">${log.success ? 'check_circle' : 'error'}</span>
+              <div class="log-content">
+                <div class="log-message">${escapeHtml(logMessage)}</div>
+                <div class="log-date">${timeStr}</div>
+              </div>
+              <span class="log-status">${statusText}</span>
+            </div>
+            ${hasDetails ? `
+            <div class="log-details" id="${logId}-details">
+              ${log.errorCode || log.errorMessage ? `
+                <div style="margin-bottom: 12px; padding: 12px; background: rgba(239, 68, 68, 0.1); border-left: 3px solid #EF4444; border-radius: 4px;">
+                  ${log.errorCode ? `<div style="font-weight: 600; color: #EF4444; margin-bottom: 4px;">Error Code: ${escapeHtml(log.errorCode)}</div>` : ''}
+                  ${log.errorMessage ? `<div style="color: var(--text-primary);">${escapeHtml(log.errorMessage)}</div>` : ''}
+                </div>
+              ` : ''}
+              ${safeInstallOutput ? `
+                <div style="margin-top: 12px;">
+                  <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 4px;">Installation Output</div>
+                  <div style="font-family: 'Consolas', monospace; font-size: 12px; color: var(--text-secondary); white-space: pre-wrap; word-break: break-all;">${escapeHtml(safeInstallOutput)}</div>
+                </div>
+              ` : ''}
+              ${safeActivateOutput ? `
+                <div style="margin-top: 12px;">
+                  <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 4px;">Activation Output</div>
+                  <div style="font-family: 'Consolas', monospace; font-size: 12px; color: var(--text-secondary); white-space: pre-wrap; word-break: break-all;">${escapeHtml(safeActivateOutput)}</div>
+                </div>
+              ` : ''}
+            </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+    
+    function toggleLogDetails(logId, event) {
+      if (event) {
+        event.stopPropagation();
+      }
+      const details = document.getElementById(logId + '-details');
+      if (details) {
+        details.classList.toggle('expanded');
+      }
+    }
+    
+    function escapeHtml(text) {
+      if (!text) return '';
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+    
+    async function clearLogs() {
+      showConfirmModal(
+        'Clear Activation Logs',
+        'Are you sure you want to clear all activation logs? This action cannot be undone.',
+        async () => {
+          try {
+            await window.go.main.App.ClearActivationLogs();
+            loadLogs();
+            showAlertModal('Success', 'All activation logs have been cleared.');
+          } catch (e) {
+            showAlertModal('Error', 'Failed to clear logs: ' + e);
+          }
+        }
+      );
+    }
+    
+    // Custom Modal Functions
+    let confirmCallback = null;
+    
+    function showConfirmModal(title, message, onConfirm) {
+      document.getElementById('confirmModalTitle').textContent = title;
+      document.getElementById('confirmModalMessage').textContent = message;
+      confirmCallback = onConfirm;
+      document.getElementById('confirmModal').classList.add('active');
+      
+      // Set up OK button
+      const okBtn = document.getElementById('confirmModalOk');
+      okBtn.onclick = () => {
+        hideConfirmModal();
+        if (confirmCallback) {
+          confirmCallback();
+        }
+      };
+    }
+    
+    function hideConfirmModal() {
+      document.getElementById('confirmModal').classList.remove('active');
+      confirmCallback = null;
+    }
+    
+    function showAlertModal(title, message) {
+      document.getElementById('alertModalTitle').textContent = title;
+      document.getElementById('alertModalMessage').textContent = message;
+      document.getElementById('alertModal').classList.add('active');
+    }
+    
+    function hideAlertModal() {
+      document.getElementById('alertModal').classList.remove('active');
+    }
+    
+    // Close modals on escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        hideConfirmModal();
+        hideAlertModal();
+        hideKeyModal();
+      }
+    });
+    
+    // Close modals on backdrop click
+    document.getElementById('confirmModal').addEventListener('click', (e) => {
+      if (e.target.id === 'confirmModal') {
+        hideConfirmModal();
+      }
+    });
+    
+    document.getElementById('alertModal').addEventListener('click', (e) => {
+      if (e.target.id === 'alertModal') {
+        hideAlertModal();
+      }
+    });
+  </script>
+</body>
+</html>

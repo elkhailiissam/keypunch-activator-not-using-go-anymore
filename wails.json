@@ -1,0 +1,19 @@
+{
+  "name": "KeyPunch Activator",
+  "outputfilename": "KeyPunchActivator",
+  "frontend:install": "",
+  "frontend:build": "",
+  "info": {
+    "productName": "KeyPunch Activator",
+    "productVersion": "2.1.0",
+    "copyright": "Copyright © 2024",
+    "comments": "Windows 11 Pro Activation Tool"
+  },
+  "nsisType": "multiple",
+  "obfuscated": false,
+  "garbleargs": "",
+  "author": {
+    "name": "MR. ROBOT",
+    "email": ""
+  }
+}
